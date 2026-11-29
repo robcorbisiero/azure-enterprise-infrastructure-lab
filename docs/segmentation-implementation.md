@@ -36,3 +36,9 @@ On November 21, 2026, Azure ARM what-if succeeded in Incremental mode against `r
 | Ignore | `nsg-enterprise-lab-dev` | Existing shared NSG is outside the proposed template. |
 
 Azure predicted zero resource deletions. This was a read-only preview. The proposal has not been deployed or tested with live traffic. See the [separate baseline preview](segmentation.md#follow-up-preview) for the current shared-NSG deployment.
+
+## November 29, 2026 revalidation
+
+An Incremental ARM what-if against `rg-enterprise-lab-dev` with the same pinned template predicted three NSG creations, a VNet modification limited to `properties.subnets`, and no deletions. Azure marked the existing shared NSG as Ignore. The predicted VNet state associated each subnet with its dedicated NSG and reported `defaultOutboundAccess: false` on all three subnets.
+
+The three segmentation unit tests passed in Azure Cloud Shell using the baseline template from main at `0de5c9c`. They covered baseline preservation, rule priorities and terminal denies, and representative connection decisions. Live traffic validation is pending.
